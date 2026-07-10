@@ -1,0 +1,43 @@
+services:
+  byteflow:
+    build: .
+    environment:
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 8080
+      TCP_HOST: 0.0.0.0
+      TCP_PORT: 9000
+      DATA_DIR: /data
+      WORKER_COUNT: 2
+    ports:
+      - "8080:8080"
+      - "9000:9000"
+    volumes:
+      - byteflow-data:/data
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - byteflow
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+volumes:
+  byteflow-data:

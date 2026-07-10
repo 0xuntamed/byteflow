@@ -1,0 +1,26 @@
+{
+  "name": "byteflow-stream-gateway",
+  "version": "0.1.0",
+  "description": "Distributed stream processing gateway built with Node.js internals, streams, TCP, workers, and observability.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "npm run build && node --watch --enable-source-maps dist/src/index.js",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --enable-source-maps dist/src/index.js",
+    "test": "npm run build && node --test \"dist/tests/**/*.test.js\"",
+    "smoke:upload": "npm run build && node dist/scripts/smoke-upload.js",
+    "smoke:tcp": "npm run build && node dist/scripts/smoke-tcp.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "^3.738.0",
+    "@aws-sdk/lib-storage": "^3.738.0"
+  }
+}
